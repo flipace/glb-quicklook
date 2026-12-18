@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>UTImportedTypeDeclarations</key>
+  <array>
+    <dict>
+      <key>UTTypeIdentifier</key><string>org.khronos.glb</string>
+      <key>UTTypeDescription</key><string>Binary glTF model</string>
+      <key>UTTypeConformsTo</key><array><string>public.3d-content</string><string>public.data</string></array>
+      <key>UTTypeTagSpecification</key>
+      <dict>
+        <key>public.filename-extension</key><array><string>glb</string></array>
+        <key>public.mime-type</key><string>model/gltf-binary</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

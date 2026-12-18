@@ -1,0 +1,49 @@
+name: GLBQuickLook
+options:
+  deploymentTarget:
+    macOS: '14.0'
+settings:
+  SWIFT_VERSION: '5.0'
+  CODE_SIGN_IDENTITY: '-'
+  CODE_SIGN_STYLE: Manual
+  ENABLE_APP_SANDBOX: YES
+  ENABLE_USER_SELECTED_FILES: readonly
+  CURRENT_PROJECT_VERSION: 1
+  MARKETING_VERSION: 1.0
+  GENERATE_INFOPLIST_FILE: YES
+  ONLY_ACTIVE_ARCH: YES
+targetTemplates:
+  Extension:
+    type: app-extension
+    platform: macOS
+    sources: [Shared, '${target_name}']
+    dependencies:
+      - framework: .build/GLTFKit2.xcframework
+        embed: false
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.comeinlabs.GLBQuickLook.${target_name}
+      LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/../../../../Frameworks
+      INFOPLIST_FILE: ${target_name}/Info.plist
+targets:
+  GLBQuickLook:
+    type: application
+    platform: macOS
+    sources: [Host, GLTFKit2-LICENSE.txt]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.comeinlabs.GLBQuickLook
+      INFOPLIST_FILE: Host/Info.plist
+    dependencies:
+      - target: Preview
+      - target: Thumbnail
+      - framework: .build/GLTFKit2.xcframework
+        embed: true
+        link: false
+  Preview:
+    templates: [Extension]
+  Thumbnail:
+    templates: [Extension]
+schemes:
+  GLBQuickLook:
+    build:
+      targets:
+        GLBQuickLook: all
